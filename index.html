@@ -129,7 +129,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <section id="docs"><div class="card"><h3 data-t="dvt"></h3><div class="note" data-t="dvn"></div><p id="dvmsg" class="res"></p></div>
 <div id="dvlist"></div><button class="alt" onclick="go('map')" data-t="dvmap"></button> <button class="alt" onclick="inviteClinic()" data-t="inv"></button></section>
 
-<p style="text-align:center;font-size:13px;margin:8px 0 0"><a href="privacy.html" style="color:inherit">Privacy Policy</a> · <a href="terms.html" style="color:inherit" data-t="trm"></a><span id="pl" style="display:none"> · <a href="#" style="color:inherit" onclick="go('profile');return false" data-t="prof"></a> · <a href="#" style="color:inherit" onclick="shareApp();return false" data-t="shr"></a><span id="alw" style="display:none"> · <a href="#" style="color:inherit" onclick="go('admin');admLoad();return false">Admin</a></span></span></p>
+<p style="text-align:center;font-size:13px;margin:8px 0 0"><a href="privacy.html" style="color:inherit">Privacy Policy</a> · <a href="terms.html" style="color:inherit" data-t="trm"></a> · <a href="contact.html" style="color:inherit" data-t="cnt"></a> · <a href="refund.html" style="color:inherit" data-t="rfd"></a><span id="pl" style="display:none"> · <a href="#" style="color:inherit" onclick="go('profile');return false" data-t="prof"></a> · <a href="#" style="color:inherit" onclick="shareApp();return false" data-t="shr"></a><span id="alw" style="display:none"> · <a href="#" style="color:inherit" onclick="go('admin');admLoad();return false">Admin</a></span></span></p>
 <nav id="nav" style="display:none"><button class="on" data-t="n1" onclick="go('home')"></button><button data-t="n2" onclick="go('report')"></button><button data-t="n3" onclick="go('male')"></button><button data-t="n4" onclick="go('female')"></button><button data-t="n5" onclick="go('docs')"></button></nav>
 
 <script>
@@ -199,6 +199,8 @@ Object.assign(T.de,{demo:"Informationen, die Ihnen helfen, das Gespräch mit Ihr
 Object.assign(T.zh,{demo:"帮助您为与医生的沟通做准备的信息。更多功能即将推出。"});
 Object.assign(T.ru,{demo:"Информация, которая поможет подготовиться к разговору с врачом. Скоро появятся новые функции."});
 Object.assign(T.id,{demo:"Informasi untuk membantu Anda mempersiapkan percakapan dengan dokter. Fitur lainnya segera hadir."});
+Object.assign(T.en,{"cnt": "Contact", "rfd": "Refunds"});
+Object.assign(T.hi,{"cnt": "संपर्क", "rfd": "रिफ़ंड"});
 var L='hi',ids=['home','report','male','female','docs','feedback','ivf','passport','profile','howto','learn','map','clinicreg','admin','plans'];
 function setLang(l){
  S=l;L=T[l]?l:'en';document.getElementById('fb').style.display=T[l]?'none':'block';
