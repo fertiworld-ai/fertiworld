@@ -60,6 +60,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="card"><h3 data-t="crh"></h3><p data-t="crp"></p><button class="alt" onclick="go('clinicreg')" data-t="view"></button></div>
 <div class="card"><h3 data-t="plh"></h3><p data-t="plp"></p><button class="alt" onclick="go('plans')" data-t="view"></button></div>
 <div class="card"><h3 data-t="mph"></h3><p data-t="mpp"></p><button class="alt" onclick="go('map')" data-t="view"></button></div>
+<div class="card"><h3 data-t="ckh"></h3><p data-t="ckp"></p><button class="alt" onclick="go('checklist')" data-t="view"></button></div>
 <div class="card"><h3 data-t="hwh"></h3><p data-t="hwp"></p><button class="alt" onclick="go('howto')" data-t="view"></button></div>
 <div class="card"><h3 data-t="fph"></h3><p data-t="fphp"></p><button class="alt" onclick="go('passport')" data-t="view"></button></div>
 <div class="card"><h3 data-t="fh"></h3><p data-t="fhp"></p><button class="alt" onclick="go('feedback')" data-t="fgo"></button></div>
@@ -110,6 +111,9 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="card"><h3 data-t="plt2"></h3><ul style="padding-left:20px;font-size:14px;line-height:1.7;color:var(--mute)"><li data-t="pl3"></li><li data-t="pl4"></li><li data-t="pl5"></li></ul></div>
 <div class="card"><button class="alt" onclick="go('home')" data-t="n1"></button></div></section>
 
+<section id="checklist"><div class="card"><h3 data-t="cht"></h3><div class="note" data-t="chn"></div><div class="note" data-t="ivn"></div><h3 data-t="chg1" style="margin-top:14px"></h3><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="1" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck1"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="2" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck2"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="3" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck3"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="4" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck4"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="5" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck5"></span></label><h3 data-t="chg2" style="margin-top:14px"></h3><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="6" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck6"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="7" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck7"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="8" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck8"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="9" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck9"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="10" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck10"></span></label><h3 data-t="chg3" style="margin-top:14px"></h3><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="11" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck11"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="12" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck12"></span></label><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0"><input type="checkbox" data-ck="13" style="width:auto;margin-top:4px" onchange="ckSave()"><span data-t="ck13"></span></label><h3 data-t="chq" style="margin-top:14px"></h3><textarea id="ckn" rows="4" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-top:6px" oninput="ckSaveNote()"></textarea>
+<button class="alt" onclick="ckShare()" data-t="chs"></button> <button class="alt" onclick="ckClear()" data-t="chc"></button> <button class="alt" onclick="go('home')" data-t="n1"></button></div></section>
+
 <section id="report"><div class="card"><h3 data-t="rt"></h3>
 <label><span data-t="rc"></span><input id="conc" type="number"></label>
 <label><span data-t="rm"></span><input id="mot" type="number"></label>
@@ -130,6 +134,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div id="dvlist"></div><button class="alt" onclick="go('map')" data-t="dvmap"></button> <button class="alt" onclick="inviteClinic()" data-t="inv"></button></section>
 
 <p style="text-align:center;font-size:13px;margin:8px 0 0"><a href="privacy.html" style="color:inherit">Privacy Policy</a> · <a href="terms.html" style="color:inherit" data-t="trm"></a> · <a href="contact.html" style="color:inherit" data-t="cnt"></a> · <a href="refund.html" style="color:inherit" data-t="rfd"></a><span id="pl" style="display:none"> · <a href="#" style="color:inherit" onclick="go('profile');return false" data-t="prof"></a> · <a href="#" style="color:inherit" onclick="shareApp();return false" data-t="shr"></a><span id="alw" style="display:none"> · <a href="#" style="color:inherit" onclick="go('admin');admLoad();return false">Admin</a></span></span></p>
+<button id="listenbtn" onclick="listenPage()" data-t="lsn" style="display:none;position:fixed;right:14px;bottom:78px;z-index:20;border-radius:24px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></button>
 <nav id="nav" style="display:none"><button class="on" data-t="n1" onclick="go('home')"></button><button data-t="n2" onclick="go('report')"></button><button data-t="n3" onclick="go('male')"></button><button data-t="n4" onclick="go('female')"></button><button data-t="n5" onclick="go('docs')"></button></nav>
 
 <script>
@@ -201,7 +206,9 @@ Object.assign(T.ru,{demo:"Информация, которая поможет п
 Object.assign(T.id,{demo:"Informasi untuk membantu Anda mempersiapkan percakapan dengan dokter. Fitur lainnya segera hadir."});
 Object.assign(T.en,{"cnt": "Contact", "rfd": "Refunds"});
 Object.assign(T.hi,{"cnt": "संपर्क", "rfd": "रिफ़ंड"});
-var L='hi',ids=['home','report','male','female','docs','feedback','ivf','passport','profile','howto','learn','map','clinicreg','admin','plans'];
+Object.assign(T.en,{"lsn": "🔊 Listen", "lss": "⏹ Stop", "lsx": "Your phone has no voice for this language. Try another language, or add a voice in your phone settings.", "ckh": "My IVF checklist", "ckp": "Tick things off and keep your questions. Saved only on your phone.", "cht": "My IVF checklist", "chn": "Saved only on your phone. Nothing is sent to us.", "chg1": "Before your first visit", "chg2": "During treatment", "chg3": "Looking after yourself", "chq": "My questions for the doctor", "chs": "Share my questions", "chc": "Clear checklist", "chcf": "Clear all ticks and notes?", "ck1": "Write down how long you have been trying and any health conditions you know of.", "ck2": "Gather past reports and prescriptions.", "ck3": "Note the first day of your last period and your usual cycle length.", "ck4": "Write your questions for the doctor.", "ck5": "Decide who will come with you.", "ck6": "Ask for the medicine schedule in writing.", "ck7": "Note appointment dates and any fasting instructions.", "ck8": "Ask about the total expected cost, including medicines.", "ck9": "Ask how to reach the clinic after hours.", "ck10": "Plan time off and support from family.", "ck11": "Sleep well, stay gently active and eat balanced meals.", "ck12": "Talk with someone you trust, or a counsellor.", "ck13": "Remember that results differ, and ask your doctor what to expect."});
+Object.assign(T.hi,{"lsn": "🔊 सुनिए", "lss": "⏹ रोकिए", "lsx": "आपके फ़ोन में इस भाषा की आवाज़ नहीं है। कोई दूसरी भाषा चुनिए, या फ़ोन की सेटिंग में आवाज़ जोड़िए।", "ckh": "मेरी IVF चेकलिस्ट", "ckp": "चीज़ें टिक कीजिए और अपने सवाल रखिए। सिर्फ़ आपके फ़ोन में सेव।", "cht": "मेरी IVF चेकलिस्ट", "chn": "सिर्फ़ आपके फ़ोन में सेव होता है। हमें कुछ नहीं भेजा जाता।", "chg1": "पहली मुलाक़ात से पहले", "chg2": "इलाज के दौरान", "chg3": "अपना ख़्याल रखना", "chq": "डॉक्टर से मेरे सवाल", "chs": "मेरे सवाल शेयर करें", "chc": "चेकलिस्ट साफ़ करें", "chcf": "सारे टिक और नोट साफ़ करें?", "ck1": "लिख लीजिए कि आप कितने समय से कोशिश कर रहे हैं और कोई स्वास्थ्य समस्या जो आपको पता हो।", "ck2": "पुरानी रिपोर्ट और पर्चियाँ इकट्ठी कर लीजिए।", "ck3": "अपनी आख़िरी माहवारी का पहला दिन और सामान्य चक्र की लंबाई लिख लीजिए।", "ck4": "डॉक्टर से पूछने के अपने सवाल लिख लीजिए।", "ck5": "तय कीजिए कि आपके साथ कौन आएगा।", "ck6": "दवाओं का कार्यक्रम लिखकर माँगिए।", "ck7": "अपॉइंटमेंट की तारीख़ें और खाली पेट रहने के निर्देश लिख लीजिए।", "ck8": "दवाओं सहित कुल अनुमानित खर्च के बारे में पूछिए।", "ck9": "पूछिए कि क्लिनिक बंद होने के बाद उनसे कैसे संपर्क करें।", "ck10": "छुट्टी और परिवार के सहयोग की योजना बना लीजिए।", "ck11": "अच्छी नींद लीजिए, हल्की गतिविधि रखिए और संतुलित खाना खाइए।", "ck12": "किसी भरोसेमंद व्यक्ति या काउंसलर से बात कीजिए।", "ck13": "याद रखिए कि नतीजे अलग-अलग होते हैं, और डॉक्टर से पूछिए कि क्या उम्मीद रखें।"});
+var L='hi',ids=['home','report','male','female','docs','feedback','ivf','passport','profile','howto','learn','map','clinicreg','admin','plans','checklist'];
 function setLang(l){
  S=l;L=T[l]?l:'en';document.getElementById('fb').style.display=T[l]?'none':'block';
  document.documentElement.lang=S;document.documentElement.dir=RTL.indexOf(S)>-1?'rtl':'ltr';
@@ -215,7 +222,7 @@ function go(id){
   document.getElementById(s).classList.toggle('on',s===id);
   var nb=document.querySelectorAll('nav button')[i];if(nb)nb.classList.toggle('on',s===id);
  });
- window.scrollTo(0,0);if(id==='map')initMap();if(id==='docs')loadDoctors();
+ window.scrollTo(0,0);if(id==='map')initMap();if(id==='docs')loadDoctors();if(id==='checklist')ckLoad();var lb=document.getElementById('listenbtn');if(lb)lb.style.display=['ivf','howto','learn','male','female','plans','checklist'].indexOf(id)>-1?'block':'none';if(window.speechSynthesis)speechSynthesis.cancel();
 }
 function explain(){
  var c=parseFloat(document.getElementById('conc').value),m=parseFloat(document.getElementById('mot').value),t=[],x=T[L];
@@ -310,9 +317,29 @@ function loadDoctors(){var box=document.getElementById('dvlist'),m=document.getE
    if(inf){var t=document.createElement('p');t.textContent=inf;d.appendChild(t)}
    if(p.phone){var c=document.createElement('a');c.href='tel:'+p.phone.replace(/[^+0-9]/g,'');c.textContent=p.phone;c.style.color='var(--brand)';d.appendChild(c);var wn=waNum(p.phone,p.country);if(wn){var w=document.createElement('a');w.href='https://wa.me/'+wn;w.target='_blank';w.rel='noopener';w.textContent=' · '+(x.mpwa||T.en.mpwa);w.style.color='var(--brand)';d.appendChild(w)}}
    box.appendChild(d)})}).catch(function(){m.textContent=x.mpe||T.en.mpe})}
+var LV={hi:'hi-IN',en:'en-IN',bn:'bn-IN',ta:'ta-IN',te:'te-IN',mr:'mr-IN',ur:'ur-PK',es:'es-ES',fr:'fr-FR',ar:'ar-SA',pt:'pt-BR',de:'de-DE',zh:'zh-CN',ru:'ru-RU',id:'id-ID'};
+function listenPage(){
+ var x=T[L]||T.en,b=document.getElementById('listenbtn');
+ if(!window.speechSynthesis){alert(x.lsx||T.en.lsx);return}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();b.textContent=x.lsn||T.en.lsn;return}
+ var sec=document.querySelector('section.on');if(!sec)return;
+ var parts=[];sec.querySelectorAll('h3,p,li,summary').forEach(function(e){if(e.closest('button,select'))return;var t=(e.textContent||'').trim();if(t)parts.push(t)});
+ var txt=parts.join('. ').replace(/\s+/g,' ');
+ var chunks=txt.match(/[^.!?।]+[.!?।]?/g)||[txt];
+ var lang=LV[S]||'en-IN',vs=speechSynthesis.getVoices(),has=!vs.length||vs.some(function(v){return v.lang.toLowerCase().indexOf(lang.slice(0,2).toLowerCase())===0});
+ if(!has){alert(x.lsx||T.en.lsx);return}
+ b.textContent=x.lss||T.en.lss;
+ var n=chunks.length,i=0;
+ chunks.forEach(function(c){var u=new SpeechSynthesisUtterance(c.trim());u.lang=lang;u.onend=function(){i++;if(i>=n)b.textContent=x.lsn||T.en.lsn};u.onerror=function(){b.textContent=x.lsn||T.en.lsn};speechSynthesis.speak(u)})}
+function ckLoad(){try{var o=JSON.parse(localStorage.getItem('fw_ck')||'{}');document.querySelectorAll('[data-ck]').forEach(function(c){c.checked=!!o[c.dataset.ck]});document.getElementById('ckn').value=localStorage.getItem('fw_ckn')||''}catch(e){}}
+function ckSave(){try{var o={};document.querySelectorAll('[data-ck]').forEach(function(c){if(c.checked)o[c.dataset.ck]=1});localStorage.setItem('fw_ck',JSON.stringify(o))}catch(e){}}
+function ckSaveNote(){try{localStorage.setItem('fw_ckn',document.getElementById('ckn').value)}catch(e){}}
+function ckClear(){var x=T[L]||T.en;if(!confirm(x.chcf||T.en.chcf))return;document.querySelectorAll('[data-ck]').forEach(function(c){c.checked=false});document.getElementById('ckn').value='';ckSave();ckSaveNote()}
+function ckShare(){var t=document.getElementById('ckn').value||'';if(!t)return;if(navigator.share){navigator.share({title:'FertiWorld AI',text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t)}}
+
 function inviteClinic(){var u='https://fertiworld-ai.github.io/fertiworld/',x=T[L]||T.en,t=x.invt||T.en.invt;if(navigator.share){navigator.share({title:'FertiWorld AI',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
 function enterApp(){document.getElementById('login').classList.remove('on');document.getElementById('nav').style.display='flex';document.getElementById('pl').style.display='inline';go('home')}
-function showLogin(){ids.forEach(function(x){document.getElementById(x).classList.remove('on')});document.getElementById('login').classList.add('on');document.getElementById('nav').style.display='none';document.getElementById('pl').style.display='none'}
+function showLogin(){ids.forEach(function(x){document.getElementById(x).classList.remove('on')});document.getElementById('login').classList.add('on');document.getElementById('nav').style.display='none';document.getElementById('pl').style.display='none';var lb2=document.getElementById('listenbtn');if(lb2)lb2.style.display='none'}
 function sendOtp(){var v=document.getElementById('ph').value.trim(),e=document.getElementById('lerr');if(!/^\+?[0-9 ]{8,16}$/.test(v)){e.textContent=T[L].lb;return}e.textContent='';document.getElementById('otpbox').style.display='block'}
 function verify(){var e=document.getElementById('lerr');if(document.getElementById('otp').value.trim()==='123456'){enterApp()}else{e.textContent=T[L].lb}}
 var S='en',manual=false,RTL=['ar','ur','fa','he','ps','sd','ug','yi','dv'];
