@@ -32,7 +32,7 @@ input,select{font:inherit;width:100%;padding:10px;border:1px solid var(--line);b
 .res{margin-top:10px;font-size:14px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600;font-size:15px}details p{margin:6px 0 0}
-@page{size:A4;margin:12mm}@media print{nav,#listenbtn,header select,button,#pl,#fb,body>p{display:none!important}body{padding-bottom:0;font-size:12px;max-width:none}header{padding:0 0 6px}section{padding:0!important}.card{border:0!important;padding:4px 0!important;margin:4px 0!important}.note{padding:6px 8px!important;margin:6px 0!important;font-size:12px!important}label{margin:4px 0!important}h3{margin:8px 0 2px!important}textarea{min-height:90px;border:1px solid #999!important}}
+@page{size:A4;margin:12mm}@media print{.noprint{display:none!important}nav,#listenbtn,header select,button,#pl,#fb,body>p{display:none!important}body{padding-bottom:0;font-size:12px;max-width:none}header{padding:0 0 6px}section{padding:0!important}.card{border:0!important;padding:4px 0!important;margin:4px 0!important}.note{padding:6px 8px!important;margin:6px 0!important;font-size:12px!important}label{margin:4px 0!important}h3{margin:8px 0 2px!important}textarea{min-height:90px;border:1px solid #999!important}}
 </style>
 </head>
 <body>
@@ -70,6 +70,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="card"><h3 data-t="ckh"></h3><p data-t="ckp"></p><button class="alt" onclick="go('checklist')" data-t="view"></button></div>
 <div class="card"><h3 data-t="hwh"></h3><p data-t="hwp"></p><button class="alt" onclick="go('howto')" data-t="view"></button></div>
 <div class="card"><h3 data-t="fph"></h3><p data-t="fphp"></p><button class="alt" onclick="go('passport')" data-t="view"></button></div>
+<div class="card"><h3 data-t="psh"></h3><p data-t="psp"></p><button class="alt" onclick="go('poster')" data-t="view"></button></div>
 <div class="card"><h3 data-t="abh"></h3><p data-t="abp"></p><button class="alt" onclick="go('about')" data-t="view"></button></div>
 <div class="card"><h3 data-t="fh"></h3><p data-t="fhp"></p><button class="alt" onclick="go('feedback')" data-t="fgo"></button></div>
 </section>
@@ -135,6 +136,8 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <section id="partner"><div class="card"><h3 data-t="pgt"></h3><div class="note" data-t="ivn"></div><h3 data-t="pgg1" style="margin-top:12px"></h3><ul style="padding-left:20px;font-size:14px;line-height:1.7;color:var(--mute)"><li data-t="pg1"></li><li data-t="pg2"></li><li data-t="pg3"></li><li data-t="pg4"></li><li data-t="pg5"></li><li data-t="pg6"></li><li data-t="pg7"></li><li data-t="pg8"></li></ul><h3 data-t="pgg2" style="margin-top:12px"></h3><ul style="padding-left:20px;font-size:14px;line-height:1.7;color:var(--mute)"><li data-t="pa1"></li><li data-t="pa2"></li><li data-t="pa3"></li><li data-t="pa4"></li></ul><p data-t="pgn" style="margin-top:10px"></p><button class="alt" onclick="shareApp()" data-t="shr"></button> <button class="alt" onclick="go('home')" data-t="n1"></button></div></section>
 
 <section id="about"><div class="card"><h3 data-t="abt"></h3><p data-t="ab1"></p><p data-t="ab2" style="margin-top:8px"></p><p data-t="ab3" style="margin-top:8px"></p><p data-t="ab4" style="margin-top:8px"></p><button class="alt" onclick="go('home')" data-t="n1"></button></div></section>
+
+<section id="poster"><div class="card" style="text-align:center"><h3 data-t="pst" class="noprint"></h3><p data-t="psn" class="noprint"></p><h2 data-t="psh2" style="font-size:28px;margin:18px 0 6px"></h2><div id="qrbox" style="display:flex;justify-content:center;margin:14px 0"></div><p id="qrmsg"></p><p data-t="psl" style="font-size:18px;font-weight:600"></p><p style="font-size:16px">fertiworld-ai.github.io/fertiworld</p><button class="alt" onclick="window.print()" data-t="chp"></button> <button class="alt" onclick="go('home')" data-t="n1"></button></div></section>
 
 <section id="report"><div class="card"><h3 data-t="rt"></h3>
 <label><span data-t="rc"></span><input id="conc" type="number"></label>
@@ -312,7 +315,9 @@ Object.assign(T.de,{"hwx": "Diese App teilt Informationen, damit Sie sich vorber
 Object.assign(T.zh,{"hwx": "本应用提供信息，帮助你做好准备。它不做诊断，不开处方，也不提供治疗建议，不适用于紧急情况。", "qa4a": "你在报告解读、周期工具、清单和费用规划中输入的内容只保存在你的设备上，不会发送到我们的服务器。详情请查看隐私政策。", "delp": "这会从本应用中移除你的登录账户。我们不会在服务器上存储你的健康信息。如需移除你登记的地点，请发邮件至 fertiworld.official@gmail.com。"});
 Object.assign(T.ru,{"hwx": "Это приложение даёт информацию, чтобы вы чувствовали себя подготовленными. Оно не ставит диагнозы, не назначает лечение и не даёт рекомендаций по лечению, и не предназначено для экстренных случаев.", "qa4a": "Всё, что вы вводите в разъяснение анализов, инструменты цикла, чек-лист и планировщик расходов, остаётся на вашем устройстве и не отправляется на наши серверы. Подробнее — в Политике конфиденциальности.", "delp": "Это удалит вашу учётную запись для входа из приложения. Мы не храним ваши данные о здоровье на наших серверах. Чтобы удалить зарегистрированные вами места, напишите на fertiworld.official@gmail.com."});
 Object.assign(T.id,{"hwx": "Aplikasi ini membagikan informasi agar Anda merasa siap. Aplikasi ini tidak mendiagnosis, tidak meresepkan, dan tidak memberi saran pengobatan, serta bukan untuk keadaan darurat.", "qa4a": "Apa yang Anda ketik di penjelas laporan, alat siklus, daftar periksa, dan perencana biaya tetap ada di perangkat Anda dan tidak dikirim ke server kami. Lihat Kebijakan Privasi untuk detailnya.", "delp": "Ini menghapus akun masuk Anda dari aplikasi ini. Kami tidak menyimpan informasi kesehatan Anda di server kami. Untuk menghapus tempat yang Anda daftarkan, tulis ke fertiworld.official@gmail.com."});
-var L='hi',ids=['home','report','male','female','docs','feedback','ivf','passport','profile','howto','learn','map','clinicreg','admin','plans','checklist','place','tests','choose','costs','cycles','partner','about'];
+Object.assign(T.en,{"psh": "Poster for clinics", "psp": "Print a QR poster so your patients can find the app.", "pst": "Poster for clinics", "psn": "Print this and display it at your clinic, so patients can find verified fertility care in their own language.", "psh2": "Find verified fertility care. Free.", "psl": "Scan to open FertiWorld AI", "pse": "The QR code needs an internet connection to appear."});
+Object.assign(T.hi,{"psh": "क्लिनिक के लिए पोस्टर", "psp": "QR पोस्टर प्रिंट कीजिए, ताकि आपके मरीज़ ऐप ढूँढ सकें।", "pst": "क्लिनिक के लिए पोस्टर", "psn": "इसे प्रिंट करके अपने क्लिनिक में लगाइए, ताकि मरीज़ अपनी भाषा में सत्यापित fertility देखभाल खोज सकें।", "psh2": "सत्यापित fertility देखभाल खोजिए। मुफ़्त।", "psl": "FertiWorld AI खोलने के लिए स्कैन कीजिए", "pse": "QR कोड दिखने के लिए इंटरनेट चाहिए।"});
+var L='hi',ids=['home','report','male','female','docs','feedback','ivf','passport','profile','howto','learn','map','clinicreg','admin','plans','checklist','place','tests','choose','costs','cycles','partner','about','poster'];
 function setLang(l){
  S=l;L=T[l]?l:'en';document.getElementById('fb').style.display=T[l]?'none':'block';
  document.documentElement.lang=S;document.documentElement.dir=RTL.indexOf(S)>-1?'rtl':'ltr';
@@ -326,7 +331,7 @@ function go(id){
   document.getElementById(s).classList.toggle('on',s===id);
   var nb=document.querySelectorAll('nav button')[i];if(nb)nb.classList.toggle('on',s===id);
  });
- window.scrollTo(0,0);if(id==='map')initMap();if(id==='docs')loadDoctors();if(id==='checklist')ckLoad();if(id==='costs')cpLoad();if(id==='cycles')chRender();var lb=document.getElementById('listenbtn');if(lb)lb.style.display=['ivf','howto','learn','male','female','plans','checklist','tests','choose','partner'].indexOf(id)>-1?'block':'none';if(window.speechSynthesis)speechSynthesis.cancel();
+ window.scrollTo(0,0);if(id==='map')initMap();if(id==='docs')loadDoctors();if(id==='checklist')ckLoad();if(id==='costs')cpLoad();if(id==='cycles')chRender();if(id==='poster')makeQR();var lb=document.getElementById('listenbtn');if(lb)lb.style.display=['ivf','howto','learn','male','female','plans','checklist','tests','choose','partner'].indexOf(id)>-1?'block':'none';if(window.speechSynthesis)speechSynthesis.cancel();
 }
 function explain(){
  var c=parseFloat(document.getElementById('conc').value),m=parseFloat(document.getElementById('mot').value),t=[],x=T[L];
@@ -486,6 +491,13 @@ function chRender(){
 function homeFilter(){var q=(document.getElementById('hs').value||'').trim().toLowerCase();document.querySelectorAll('#home .card').forEach(function(c){c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?'':'none'})}
 function fsz(d){var z=parseFloat(localStorage.getItem('fw_zoom')||'1');z=Math.min(1.4,Math.max(0.9,Math.round((z+d*0.1)*10)/10));try{localStorage.setItem('fw_zoom',z)}catch(e){}document.body.style.zoom=z}
 function reqCall(p,k){var x=T[L]||T.en,n=waNum(p.ph,p.cn);if(!n)return;var m=(k==='v'?(x.rqvm||T.en.rqvm):(x.rqam||T.en.rqam));window.open('https://wa.me/'+n+'?text='+encodeURIComponent(m),'_blank')}
+function makeQR(){
+ var box=document.getElementById('qrbox');if(box.childNodes.length)return;
+ var draw=function(){try{new QRCode(box,{text:'https://fertiworld-ai.github.io/fertiworld/',width:240,height:240})}catch(e){}};
+ if(window.QRCode){draw();return}
+ var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;
+ sc.onerror=function(){var x=T[L]||T.en;document.getElementById('qrmsg').textContent=x.pse||T.en.pse};
+ document.head.appendChild(sc)}
 function inviteClinic(){var u='https://fertiworld-ai.github.io/fertiworld/',x=T[L]||T.en,t=x.invt||T.en.invt;if(navigator.share){navigator.share({title:'FertiWorld AI',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
 function enterApp(){document.getElementById('login').classList.remove('on');document.getElementById('nav').style.display='flex';document.getElementById('pl').style.display='inline';go('home')}
 function showLogin(){ids.forEach(function(x){document.getElementById(x).classList.remove('on')});document.getElementById('login').classList.add('on');document.getElementById('nav').style.display='none';document.getElementById('pl').style.display='none';var lb2=document.getElementById('listenbtn');if(lb2)lb2.style.display='none'}
