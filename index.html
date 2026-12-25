@@ -7,6 +7,13 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FertiWorld AI</title>
+<meta name="description" content="Free fertility information in plain language, and a verified directory of clinics, doctors, labs and counsellors.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FertiWorld AI – Your parenthood journey starts here">
+<meta property="og:description" content="Free fertility information in plain language, in many languages, with verified clinics, doctors, labs and counsellors.">
+<meta property="og:url" content="https://fertiworld-ai.github.io/fertiworld/">
+<meta property="og:image" content="https://fertiworld-ai.github.io/fertiworld/icon-512.png">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--bg:#f5f9f8;--card:#fff;--ink:#16302b;--mute:#5d7570;--brand:#0f766e;--soft:#d8efeb;--line:#d5e3e0;--warn:#fff4dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a18;--card:#162623;--ink:#e6f2ef;--mute:#9bb5b0;--brand:#2dd4bf;--soft:#173b36;--line:#27413d;--warn:#3a3016}}
@@ -50,7 +57,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div id="lerr" class="res"></div>
 <div class="note" data-t="lpr"></div></div></section>
 
-<section id="home"><input id="hs" type="search" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:8px 0" oninput="homeFilter()" aria-label="Search">
+<section id="home"><input id="hs" type="search" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:8px 0" oninput="homeFilter()" aria-label="Search"><button id="instbtn" class="alt" style="display:none" onclick="doInstall()" data-t="ins"></button>
 <p data-t="demo" style="margin:12px 2px;font-size:15px;color:var(--ink)"></p>
 <div class="note" data-t="emg"></div>
 <div class="card"><h3 data-t="hr"></h3><p data-t="hrp"></p><button onclick="go('report')" data-t="start"></button></div>
@@ -317,6 +324,8 @@ Object.assign(T.ru,{"hwx": "Это приложение даёт информа�
 Object.assign(T.id,{"hwx": "Aplikasi ini membagikan informasi agar Anda merasa siap. Aplikasi ini tidak mendiagnosis, tidak meresepkan, dan tidak memberi saran pengobatan, serta bukan untuk keadaan darurat.", "qa4a": "Apa yang Anda ketik di penjelas laporan, alat siklus, daftar periksa, dan perencana biaya tetap ada di perangkat Anda dan tidak dikirim ke server kami. Lihat Kebijakan Privasi untuk detailnya.", "delp": "Ini menghapus akun masuk Anda dari aplikasi ini. Kami tidak menyimpan informasi kesehatan Anda di server kami. Untuk menghapus tempat yang Anda daftarkan, tulis ke fertiworld.official@gmail.com."});
 Object.assign(T.en,{"psh": "Poster for clinics", "psp": "Print a QR poster so your patients can find the app.", "pst": "Poster for clinics", "psn": "Print this and display it at your clinic, so patients can find verified fertility care in their own language.", "psh2": "Find verified fertility care. Free.", "psl": "Scan to open FertiWorld AI", "pse": "The QR code needs an internet connection to appear."});
 Object.assign(T.hi,{"psh": "क्लिनिक के लिए पोस्टर", "psp": "QR पोस्टर प्रिंट कीजिए, ताकि आपके मरीज़ ऐप ढूँढ सकें।", "pst": "क्लिनिक के लिए पोस्टर", "psn": "इसे प्रिंट करके अपने क्लिनिक में लगाइए, ताकि मरीज़ अपनी भाषा में सत्यापित fertility देखभाल खोज सकें।", "psh2": "सत्यापित fertility देखभाल खोजिए। मुफ़्त।", "psl": "FertiWorld AI खोलने के लिए स्कैन कीजिए", "pse": "QR कोड दिखने के लिए इंटरनेट चाहिए।"});
+Object.assign(T.en,{"ins": "Install this app on your phone"});
+Object.assign(T.hi,{"ins": "इस ऐप को अपने फ़ोन में इंस्टॉल करें"});
 var L='hi',ids=['home','report','male','female','docs','feedback','ivf','passport','profile','howto','learn','map','clinicreg','admin','plans','checklist','place','tests','choose','costs','cycles','partner','about','poster'];
 function setLang(l){
  S=l;L=T[l]?l:'en';document.getElementById('fb').style.display=T[l]?'none':'block';
@@ -498,6 +507,9 @@ function makeQR(){
  var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;
  sc.onerror=function(){var x=T[L]||T.en;document.getElementById('qrmsg').textContent=x.pse||T.en.pse};
  document.head.appendChild(sc)}
+var dip=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;var b=document.getElementById('instbtn');if(b)b.style.display='inline-block'});
+function doInstall(){if(!dip)return;dip.prompt();dip.userChoice.then(function(){dip=null;var b=document.getElementById('instbtn');if(b)b.style.display='none'})}
 function inviteClinic(){var u='https://fertiworld-ai.github.io/fertiworld/',x=T[L]||T.en,t=x.invt||T.en.invt;if(navigator.share){navigator.share({title:'FertiWorld AI',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
 function enterApp(){document.getElementById('login').classList.remove('on');document.getElementById('nav').style.display='flex';document.getElementById('pl').style.display='inline';go('home')}
 function showLogin(){ids.forEach(function(x){document.getElementById(x).classList.remove('on')});document.getElementById('login').classList.add('on');document.getElementById('nav').style.display='none';document.getElementById('pl').style.display='none';var lb2=document.getElementById('listenbtn');if(lb2)lb2.style.display='none'}
